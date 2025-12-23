@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GSS 새해다짐 이벤트</title>
+  <style>
+    :root{
+      --bg-yellow:#f2c94c;
+      --white:#fff;
+      --black:#111;
+      --muted:#6b7280;
+      --blue:#4f46e5;
+      --shadow: 0 20px 50px rgba(0,0,0,.18);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Apple SD Gothic Neo", "Noto Sans KR", Arial;
+      background: var(--bg-yellow);
+      color: var(--black);
+    }
+    .wrap{max-width:1180px;margin:0 auto;padding:28px 16px 60px;}
+    .card{background:var(--white);border-radius:24px;box-shadow:var(--shadow);padding:20px;}
+    @media (min-width:1024px){.card{padding:34px;}}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;}
+    .brand small{display:block;font-weight:600;opacity:.7;margin-top:2px;}
+    .logo{width:28px;height:28px;border-radius:8px;background:#111;display:inline-block;}
+    .grid{display:grid;grid-template-columns:1fr;gap:26px;margin-top:22px;align-items:start;}
+    @media (min-width:1024px){.grid{grid-template-columns:1.15fr .85fr;gap:40px;margin-top:28px;}}
+    .kicker{color:var(--muted);font-size:14px;margin:0;}
+    .h1{margin:10px 0 0;font-size:36px;line-height:1.12;letter-spacing:-0.02em;font-weight:900;}
+    @media (min-width:1024px){.h1{font-size:44px;}}
+    .sub{margin:14px 0 0;color:var(--muted);font-size:16px;line-height:1.55;}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+    .chip{border:1px solid #e5e7eb;background:#fff;padding:10px 14px;border-radius:999px;cursor:pointer;font-size:14px;display:flex;align-items:center;gap:8px;transition:.15s ease;user-select:none;}
+    .chip:hover{background:#fafafa}
+    .chip.active{background:#e9e9ff;border-color:#c7c9ff;color:#1f2a7a;font-weight:700;}
+    .btn{width:100%;border:0;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:800;cursor:pointer;}
+    .btn.primary{background:var(--black);color:#fff;}
+    .btn.gray{background:#f3f4f6;color:#111;}
+    .cta{margin-top:18px;display:flex;flex-direction:column;gap:10px;}
+    .fine{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.45;}
+    .divider{height:1px;background:#e5e7eb;margin:18px 0;}
+
+    /* Phone UI */
+    .phoneWrap{display:flex;justify-content:center;}
+    @media (min-width:1024px){.phoneWrap{justify-content:flex-end;}}
+    .phone{width:340px;background:var(--blue);border-radius:38px;padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+    .screen{background:#5c63ff;border-radius:30px;padding:18px;color:#fff;min-height:520px;display:flex;flex-direction:column;gap:14px;}
+    .status{display:flex;align-items:center;justify-content:space-between;opacity:.95;font-weight:700;font-size:12px;}
+    .year{text-align:center;font-size:34px;font-weight:900;letter-spacing:.02em;margin-top:4px;}
+    .panel{background:rgba(255,255,255,.14);border-radius:22px;padding:14px;}
+    .label{font-weight:900;font-size:18px;margin:0;}
+    .input{margin-top:10px;width:100%;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.08);padding:12px;color:#fff;font-size:14px;outline:none;}
+    .input::placeholder{color:rgba(255,255,255,.75)}
+    .row{display:flex;gap:10px;margin-top:10px;}
+    .miniBtn{border:0;border-radius:12px;background:#111;color:#fff;padding:12px;font-weight:900;cursor:pointer;white-space:nowrap;}
+    .hint{margin-top:8px;font-size:12px;opacity:.85;line-height:1.4;white-space:pre-line;}
+    .phoneCta{margin-top:auto;background:#111;color:#fff;border:0;border-radius:18px;padding:16px;font-size:16px;font-weight:900;cursor:pointer;}
+
+    .step{display:none}
+    .step.active{display:block}
+
+    .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(17,17,17,.92);color:#fff;padding:12px 14px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.2s ease;}
+    .toast.show{opacity:1}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="topbar">
+        <div style="font-weight:800;">GSS 새해다짐</div>
+        <div class="brand">
+          <span class="logo" aria-hidden="true"></span>
+          <div>
+            GOODUS SMART SOLUTION
+            <small>All in one ICT Platform</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- LEFT -->
+        <section>
+          <p class="kicker">‘나만의 다짐 한줄’ 공유 이벤트 ✨</p>
+          <h1 class="h1">빈칸만 채우면 완성돼요<br/>다짐을 행동으로 바꿔보세요</h1>
+          <p class="sub">이메일 인증 후 참여할 수 있어요. 간단한 참여로 선물도 받아보세요.</p>
+
+          <div class="divider"></div>
+          <div class="sub" id="stepTitle" style="margin-top:0;font-weight:800;color:#111">1) 이메일 인증</div>
+
+          <div class="chips" id="chips">
+            <div class="chip active" data-cat="애정">💗 애정 다짐</div>
+            <div class="chip" data-cat="건강">🏋️ 건강 다짐</div>
+            <div class="chip" data-cat="가정">🍼 가정 다짐</div>
+            <div class="chip" data-cat="성장">📚 성장 다짐</div>
+            <div class="chip" data-cat="관계">🤝 관계 다짐</div>
+            <div class="chip" data-cat="금전">💰 금전 다짐</div>
+            <div class="chip" data-cat="업무">💼 업무 다짐</div>
+            <div class="chip" data-cat="안전">🪖 안전 다짐</div>
+          </div>
+
+          <div class="cta">
+            <button class="btn primary" id="primaryLeftBtn">이메일 인증하기</button>
+            <button class="btn gray" id="secondaryLeftBtn" style="display:none;">다시 작성</button>
+          </div>
+
+          <p class="fine">
+            ※ 이 파일은 “UI 데모”입니다. 실제 운영 시 이메일 OTP 발송/검증과 DB 저장 API를 연결하세요.
+          </p>
+        </section>
+
+        <!-- RIGHT -->
+        <section class="phoneWrap">
+          <div class="phone">
+            <div class="screen">
+              <div class="status"><span>11:11</span><span>📶 ▮▮▮ 🔋</span></div>
+              <div class="year">2026</div>
+
+              <!-- STEP 1 -->
+              <div class="step active" id="step1">
+                <div class="panel">
+                  <p class="label">이메일로 인증하고 참여하세요</p>
+                  <input class="input" id="email" placeholder="예) name@company.com" autocomplete="email" />
+                  <div class="row">
+                    <input class="input" id="otp" placeholder="인증번호 6자리" inputmode="numeric" maxlength="6" style="margin-top:0" />
+                    <button class="miniBtn" id="btnSendOtp">인증번호 받기</button>
+                  </div>
+                  <div class="hint" id="otpHint">인증번호는 10분 내 입력해주세요.</div>
+                </div>
+                <button class="phoneCta" id="btnVerify">인증 확인</button>
+              </div>
+
+              <!-- STEP 2 -->
+              <div class="step" id="step2">
+                <div class="panel">
+                  <p class="label">나의 새해목표는</p>
+                  <input class="input" id="goal" maxlength="30" placeholder="예시) 허리 통증 줄이기" />
+                  <p class="label" style="margin-top:14px;">이를 위해</p>
+                  <input class="input" id="action" maxlength="40" placeholder="예시) 주 3회 퇴근 후 30분 걷기" />
+                  <p class="label" style="margin-top:14px;">실천하겠습니다.</p>
+                  <div class="hint" id="previewHint">예시를 참고해 빈칸을 채워보세요.</div>
+                </div>
+                <button class="phoneCta" id="btnSubmit">선물받기</button>
+              </div>
+
+              <!-- STEP 3 -->
+              <div class="step" id="step3">
+                <div class="panel">
+                  <p class="label">제출 완료 🎉</p>
+                  <div class="hint" id="doneText"></div>
+                </div>
+                <button class="phoneCta" id="btnReset">다시 작성</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">알림</div>
+
+  <script>
+    const $ = (sel) => document.querySelector(sel);
+    const toast = (msg) => {
+      const t = $("#toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(()=>t.classList.remove("show"), 1800);
+    };
+    const emailValid = (v) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v);
+
+    const showStep = (n) => {
+      ["#step1","#step2","#step3"].forEach((id,i)=>{
+        $(id).classList.toggle("active", (i+1)===n);
+      });
+      $("#stepTitle").textContent =
+        n===1 ? "1) 이메일 인증" : (n===2 ? "2) 새해다짐 입력" : "3) 완료";
+      $("#secondaryLeftBtn").style.display = (n===3) ? "block" : "none";
+      $("#primaryLeftBtn").textContent = (n===1) ? "이메일 인증하기" : (n===2 ? "제출하기" : "완료");
+    };
+
+    // Chips
+    let selectedCategory = "애정";
+    $("#chips").addEventListener("click", (e)=>{
+      const chip = e.target.closest(".chip");
+      if(!chip) return;
+      document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
+      chip.classList.add("active");
+      selectedCategory = chip.dataset.cat;
+      toast(`카테고리: ${selectedCategory}`);
+      updatePreview();
+    });
+
+    // Demo OTP (실서비스에서는 서버로 대체)
+    let demoOtp = null;
+    $("#btnSendOtp").addEventListener("click", ()=>{
+      const email = $("#email").value.trim();
+      if(!emailValid(email)) return toast("이메일 형식을 확인해주세요.");
+      demoOtp = String(Math.floor(100000 + Math.random()*900000));
+      toast(`(데모) 인증번호: ${demoOtp}`);
+    });
+
+    $("#btnVerify").addEventListener("click", ()=>{
+      const email = $("#email").value.trim();
+      const otp = $("#otp").value.trim();
+      if(!emailValid(email)) return toast("이메일을 먼저 입력해주세요.");
+      if(otp.length !== 6) return toast("인증번호 6자리를 입력해주세요.");
+      if(demoOtp && otp === demoOtp){
+        toast("인증 완료!");
+        showStep(2);
+      }else{
+        toast("인증번호가 올바르지 않습니다.");
+      }
+    });
+
+    // Pledge
+    const updatePreview = ()=>{
+      const goal = $("#goal")?.value?.trim() || "";
+      const action = $("#action")?.value?.trim() || "";
+      $("#previewHint").textContent =
+        (goal || action)
+          ? `선택: ${selectedCategory} · 목표: ${goal || "—"} · 실천: ${action || "—"}`
+          : "예시를 참고해 빈칸을 채워보세요.";
+    };
+    $("#goal").addEventListener("input", updatePreview);
+    $("#action").addEventListener("input", updatePreview);
+
+    $("#btnSubmit").addEventListener("click", ()=>{
+      const goal = $("#goal").value.trim();
+      const action = $("#action").value.trim();
+      if(goal.length < 2) return toast("목표를 2자 이상 입력해주세요.");
+      if(action.length < 2) return toast("실천을 2자 이상 입력해주세요.");
+
+      // 실서비스: 여기서 fetch("/api/pledge/submit", ...)로 전송
+      $("#doneText").textContent = `카테고리: ${selectedCategory}\n목표: ${goal}\n실천: ${action}\n\n제출이 완료되었습니다.`;
+      showStep(3);
+      toast("제출 완료!");
+    });
+
+    const resetAll = ()=>{
+      $("#email").value = "";
+      $("#otp").value = "";
+      $("#goal").value = "";
+      $("#action").value = "";
+      demoOtp = null;
+      updatePreview();
+      showStep(1);
+    };
+    $("#btnReset").addEventListener("click", resetAll);
+    $("#secondaryLeftBtn").addEventListener("click", resetAll);
+
+    $("#primaryLeftBtn").addEventListener("click", ()=>{
+      if($("#step1").classList.contains("active")) return $("#btnVerify").click();
+      if($("#step2").classList.contains("active")) return $("#btnSubmit").click();
+      if($("#step3").classList.contains("active")) return $("#btnReset").click();
+    });
+
+    updatePreview();
+    showStep(1);
+  </script>
+</body>
+</html>
